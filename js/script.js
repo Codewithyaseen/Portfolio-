@@ -5,6 +5,17 @@
 (() => {
   "use strict";
 
+  const root = document.documentElement;
+  const savedTheme = localStorage.getItem("portfolio-theme");
+  const savedAccent = localStorage.getItem("portfolio-accent");
+
+  if (savedTheme === "light" || savedTheme === "dark") {
+    root.setAttribute("data-theme", savedTheme);
+  }
+  if (savedAccent) {
+    root.setAttribute("data-accent", savedAccent);
+  }
+
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isTouchDevice = window.matchMedia("(hover: none), (pointer: coarse)").matches;
 
@@ -32,31 +43,36 @@
   /* ------------------------------------------------------------------------
      2. Theme Mode & Accent Switcher (with localStorage)
      ------------------------------------------------------------------------ */
-  const root = document.documentElement;
   const themeToggle = document.getElementById("themeToggle");
   const accentButtons = document.querySelectorAll(".accent-dot-btn");
 
-  const savedTheme = localStorage.getItem("portfolio-theme");
-  const savedAccent = localStorage.getItem("portfolio-accent");
-
   if (savedTheme === "light" || savedTheme === "dark") {
-    root.setAttribute("data-theme", savedTheme);
     themeToggle?.setAttribute("aria-pressed", String(savedTheme === "light"));
   }
 
   if (savedAccent) {
-    root.setAttribute("data-accent", savedAccent);
     accentButtons.forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.accentChoice === savedAccent);
     });
   }
 
+  let themeSwitchTimer = null;
   themeToggle?.addEventListener("click", () => {
     const current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
     const next = current === "dark" ? "light" : "dark";
+
+    root.classList.add("theme-switching");
     root.setAttribute("data-theme", next);
     themeToggle.setAttribute("aria-pressed", String(next === "light"));
     localStorage.setItem("portfolio-theme", next);
+
+    if (themeSwitchTimer) clearTimeout(themeSwitchTimer);
+    requestAnimationFrame(() => {
+      themeSwitchTimer = setTimeout(() => {
+        root.classList.remove("theme-switching");
+        themeSwitchTimer = null;
+      }, 120);
+    });
   });
 
   accentButtons.forEach((btn) => {
@@ -292,7 +308,7 @@
       canvas.height = canvas.offsetHeight * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = window.innerWidth < 768 ? 28 : 55;
+      const count = window.innerWidth < 768 ? 16 : 55;
       particles = Array.from({ length: count }, () => ({
         x: Math.random() * canvas.offsetWidth,
         y: Math.random() * canvas.offsetHeight,
@@ -320,18 +336,20 @@
         ctx.fillStyle = "rgba(0, 212, 255, 0.55)";
         ctx.fill();
 
-        for (let j = i + 1; j < particles.length; j++) {
-          const q = particles[j];
-          const dx = p.x - q.x;
-          const dy = p.y - q.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 120) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = `rgba(108, 99, 255, ${(1 - dist / 120) * 0.28})`;
-            ctx.lineWidth = 1;
-            ctx.stroke();
+        if (window.innerWidth >= 768) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j];
+            const dx = p.x - q.x;
+            const dy = p.y - q.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 120) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = `rgba(108, 99, 255, ${(1 - dist / 120) * 0.28})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
           }
         }
       }

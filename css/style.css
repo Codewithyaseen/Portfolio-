@@ -70,6 +70,41 @@
   --shadow-card: 0 18px 40px rgba(15, 23, 42, 0.08);
 }
 
+[data-theme="light"] .text-gradient {
+  background: linear-gradient(120deg, #1e1b4b, #4338ca, #0369a1);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme="light"] .hero__typing {
+  color: #0369a1;
+}
+
+[data-theme="light"] .hero__badge {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(15, 23, 42, 0.14);
+  color: #1e293b;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+[data-theme="light"] .section-eyebrow {
+  color: #4338ca;
+  background: rgba(99, 102, 241, 0.12);
+  border-color: rgba(99, 102, 241, 0.28);
+}
+
+[data-theme="light"] .about-card__role,
+[data-theme="light"] .timeline__tag,
+[data-theme="light"] .skill-card__percent {
+  color: #4338ca;
+}
+
+[data-theme="light"] .geo-shape {
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
 /* --------------------------------------------------------------------------
    2. Reset & Base Styles
    -------------------------------------------------------------------------- */
@@ -85,6 +120,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
   font-size: 16px;
+  overflow-x: clip;
 }
 
 body {
@@ -92,9 +128,27 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   line-height: 1.65;
-  overflow-x: clip;
-  transition: background-color var(--transition-fast), color var(--transition-fast);
   -webkit-font-smoothing: antialiased;
+}
+
+/* Instant 1-frame theme switch without transition/blur repaint lag */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
+html.theme-switching .glass-card,
+html.theme-switching .site-header,
+html.theme-switching .capsule-nav,
+html.theme-switching .mobile-drawer {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+main,
+.site-footer {
+  overflow-x: clip;
 }
 
 body.is-loading {
@@ -467,8 +521,9 @@ ul {
   position: fixed;
   top: 0;
   left: 0;
+  right: 0;
   width: 100%;
-  z-index: 1000;
+  z-index: 1100;
   padding-block: 1rem;
   transition: padding var(--transition-fast), background var(--transition-fast), box-shadow var(--transition-fast);
 }
@@ -598,7 +653,7 @@ ul {
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: border-color var(--transition-fast), transform var(--transition-fast);
+  transition: border-color 0.15s ease, transform 0.15s ease;
 }
 
 .icon-toggle:hover {
@@ -660,7 +715,7 @@ ul {
 .mobile-drawer {
   position: fixed;
   inset: 0;
-  z-index: 950;
+  z-index: 1050;
   background: var(--bg-glass-strong);
   backdrop-filter: blur(22px);
   display: grid;
@@ -1741,7 +1796,7 @@ ul {
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: border-color var(--transition-fast), transform var(--transition-fast);
+  transition: border-color 0.15s ease, transform 0.15s ease;
 }
 
 .slider-btn:hover {
@@ -2143,6 +2198,12 @@ ul {
    18. Responsive Breakpoints
    -------------------------------------------------------------------------- */
 @media (max-width: 980px) {
+  .cursor-dot,
+  .cursor-ring,
+  .mouse-glow {
+    display: none;
+  }
+
   .capsule-nav {
     display: none;
   }
@@ -2193,6 +2254,20 @@ ul {
   }
 }
 
+@media (max-width: 768px) {
+  .site-header,
+  .site-header.is-scrolled {
+    padding-block: 0.75rem;
+    min-height: 64px;
+    background: var(--bg-glass-strong);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom: 1px solid var(--border-glass);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+}
+
 @media (max-width: 640px) {
   .about-pillars,
   .form-row {
@@ -2208,6 +2283,22 @@ ul {
   }
 
   .accent-switcher {
+    display: none;
+  }
+
+  /* Keep mobile GPU load light */
+  .glass-card,
+  .mobile-drawer {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .glow-orb {
+    filter: blur(48px);
+  }
+
+  .glow-orb--accent,
+  .geo-shape {
     display: none;
   }
 }
