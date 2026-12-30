@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="violet">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Muhammad Yaseen — Frontend Developer. Crafting Beautiful & Interactive Web Experiences using HTML5, CSS3, and Vanilla JavaScript.">
+  <meta name="keywords"
+    content="Muhammad Yaseen, Frontend Developer, Web Developer, HTML5, CSS3, JavaScript, Portfolio, UI/UX">
+  <meta name="author" content="Muhammad Yaseen">
+  <meta name="theme-color" content="#050816">
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Muhammad Yaseen | Frontend Developer Portfolio">
+  <meta property="og:description"
+    content="Crafting Beautiful & Interactive Web Experiences. Explore projects, skills, and frontend journey of Muhammad Yaseen.">
+
+  <title>Muhammad Yaseen | Frontend Developer</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <!-- Skip to Content for Accessibility -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Custom Animated Cursor & Mouse Glow -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <div class="mouse-glow" id="mouseGlow" aria-hidden="true"></div>
+
+  <!-- Animated Preloader -->
+  <div class="preloader" id="preloader" role="status" aria-label="Loading portfolio">
+    <div class="preloader__inner">
+      <div class="preloader__ring"></div>
+      <div class="preloader__logo">MY<span>.</span></div>
+      <p class="preloader__text">Crafting Experience</p>
+      <div class="preloader__bar">
+        <span class="preloader__bar-fill"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Capsule Navbar -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-wrapper">
+      <a href="#hero" class="brand-logo" aria-label="Muhammad Yaseen Home">
+        <span class="brand-logo__mark">MY</span>
+        <span class="brand-logo__text">Yaseen<span class="accent-dot">.</span></span>
+      </a>
+
+      <nav class="capsule-nav" id="primaryNav" aria-label="Primary Navigation">
+        <ul class="capsule-nav__list">
+          <li><a href="#hero" class="capsule-nav__link active" data-section="hero">Home</a></li>
+          <li><a href="#about" class="capsule-nav__link" data-section="about">About</a></li>
+          <li><a href="#skills" class="capsule-nav__link" data-section="skills">Skills</a></li>
+          <li><a href="#services" class="capsule-nav__link" data-section="services">Services</a></li>
+          <li><a href="#journey" class="capsule-nav__link" data-section="journey">Journey</a></li>
+          <li><a href="#contact" class="capsule-nav__link" data-section="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-controls">
+        <!-- Theme Color Switcher -->
+        <div class="accent-switcher" role="group" aria-label="Theme color switcher">
+          <button type="button" class="accent-dot-btn active" data-accent-choice="violet"
+            aria-label="Electric Violet theme" title="Electric Violet"></button>
+          <button type="button" class="accent-dot-btn" data-accent-choice="cyan" aria-label="Cyber Cyan theme"
+            title="Cyber Cyan"></button>
+          <button type="button" class="accent-dot-btn" data-accent-choice="aurora" aria-label="Aurora Emerald theme"
+            title="Aurora Emerald"></button>
+        </div>
+
+        <!-- Dark / Light Mode Toggle -->
+        <button type="button" class="icon-toggle" id="themeToggle" aria-label="Toggle light and dark mode"
+          aria-pressed="false" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path
+              d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42">
+            </path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button type="button" class="hamburger-btn" id="menuToggle" aria-label="Open navigation menu"
+          aria-expanded="false" aria-controls="mobileDrawer">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <nav class="mobile-drawer__nav" aria-label="Mobile Navigation">
+      <a href="#hero" class="mobile-drawer__link">Home</a>
+      <a href="#about" class="mobile-drawer__link">About</a>
+      <a href="#skills" class="mobile-drawer__link">Skills</a>
+      <a href="#services" class="mobile-drawer__link">Services</a>
+      <a href="#journey" class="mobile-drawer__link">Journey</a>
+      <a href="#contact" class="mobile-drawer__link">Contact</a>
+    </nav>
+  </div>
+
+  <main id="main-content">
+    <!-- ================= HERO SECTION ================= -->
+    <section class="hero section" id="hero" aria-label="Introduction">
+      <!-- Vanilla JS Particle Canvas -->
+      <canvas class="hero__particles" id="particleCanvas" aria-hidden="true"></canvas>
+
+      <!-- Animated Gradient & Floating Geometric Shapes -->
+      <div class="hero__bg-effects" aria-hidden="true">
+        <div class="glow-orb glow-orb--primary"></div>
+        <div class="glow-orb glow-orb--secondary"></div>
+        <div class="glow-orb glow-orb--accent"></div>
+        <div class="geo-shape geo-shape--1"></div>
+        <div class="geo-shape geo-shape--2"></div>
+        <div class="geo-shape geo-shape--3"></div>
+        <div class="geo-shape geo-shape--4"></div>
+      </div>
+
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <div class="hero__badge reveal fade-up">
+            <span class="status-pulse"></span>
+            <span>Available for Freelance &amp; Frontend Roles</span>
+          </div>
+
+          <h1 class="hero__title reveal fade-up">
+            <span class="hero__greeting">Hi, I'm</span>
+            <span class="hero__name text-gradient">Muhammad Yaseen</span>
+          </h1>
+
+          <div class="hero__typing-wrap reveal fade-up">
+            <span class="hero__role-prefix">I'm a</span>
+            <span class="hero__typing" id="typingText" aria-live="polite">Frontend Developer</span>
+            <span class="typing-cursor" aria-hidden="true">|</span>
+          </div>
+
+          <p class="hero__tagline reveal fade-up">
+            Crafting Beautiful &amp; Interactive Web Experiences — building responsive, accessible, and animation-rich
+            interfaces with clean HTML5, CSS3, and Vanilla JavaScript.
+          </p>
+
+          <div class="hero__actions reveal fade-up">
+            <a href="resume.pdf" download="Muhammad_Yaseen_CV.pdf" class="btn btn--primary magnetic-btn ripple-btn"
+              id="downloadCvBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              <span>Download CV</span>
+            </a>
+
+            <a href="#contact" class="btn btn--secondary magnetic-btn ripple-btn">
+              <span>Hire Me</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+
+            <a href="#contact" class="btn btn--glass magnetic-btn ripple-btn">
+              <span>Let's Talk</span>
+            </a>
+          </div>
+
+          <div class="hero__socials reveal fade-up">
+            <a href="https://github.com/Codewithyaseen" target="_blank" rel="noopener noreferrer" class="social-pill"
+              aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M12 .5C5.37.5 0 5.78 0 12.29c0 5.21 3.44 9.63 8.21 11.19.6.11.82-.26.82-.57 0-.28-.01-1.03-.02-2.02-3.34.71-4.04-1.58-4.04-1.58-.55-1.36-1.33-1.72-1.33-1.72-1.09-.73.08-.72.08-.72 1.2.08 1.84 1.21 1.84 1.21 1.07 1.8 2.81 1.28 3.5.98.11-.76.42-1.28.76-1.57-2.67-.3-5.47-1.31-5.47-5.82 0-1.29.47-2.34 1.24-3.16-.12-.3-.54-1.5.12-3.13 0 0 1.01-.32 3.3 1.21a11.7 11.7 0 0 1 6 0c2.29-1.53 3.3-1.21 3.3-1.21.66 1.63.24 2.83.12 3.13.77.82 1.24 1.87 1.24 3.16 0 4.52-2.81 5.52-5.49 5.81.43.36.81 1.08.81 2.18 0 1.57-.01 2.84-.01 3.23 0 .31.22.69.83.57C20.56 21.92 24 17.5 24 12.29 24 5.78 18.63.5 12 .5z" />
+              </svg>
+            </a>
+            <a href="https://linkedin.com/in/code-with-yaseen/" target="_blank" rel="noopener noreferrer" class="social-pill"
+              aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+              </svg>
+            </a>
+            <a href="https://web.facebook.com/profile.php?id=61562634665159" target="_blank" rel="noopener noreferrer" class="social-pill"
+              aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
+              </svg>
+            </a>
+            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=myaseen.dev00@gmail.com" class="social-pill" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero__visual reveal zoom-in">
+          <div class="hero-card glass-card">
+            <div class="hero-card__halo" aria-hidden="true"></div>
+            <div class="hero-card__image-wrap">
+              <img src="images/profile.png" alt="Muhammad Yaseen - Frontend Developer"
+                class="hero-card__img js-safe-img" decoding="async">
+              <div class="hero-card__fallback" aria-hidden="true">MY</div>
+            </div>
+
+            <!-- Floating Badges -->
+            <div class="floating-badge floating-badge--top glass-card">
+              <span class="floating-badge__icon">&lt;/&gt;</span>
+              <div>
+                <strong>Clean Code</strong>
+                <small>Semantic HTML &amp; CSS</small>
+              </div>
+            </div>
+
+            <div class="floating-badge floating-badge--bottom glass-card">
+              <span class="floating-badge__icon">✦</span>
+              <div>
+                <strong>UI Motion</strong>
+                <small>60fps Vanilla JS</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
+        <span class="scroll-cue__mouse"></span>
+        <span class="scroll-cue__text">Scroll Down</span>
+      </a>
+    </section>
+
+    <!-- ================= ABOUT SECTION ================= -->
+    <section class="about section" id="about">
+      <div class="container">
+        <div class="section-header reveal fade-up">
+          <span class="section-eyebrow">About Me</span>
+          <h2 class="section-title">Turning Ideas Into <span class="text-gradient">Interactive Reality</span></h2>
+          <p class="section-subtitle">Focused on precision, responsiveness, and delightful user experiences.</p>
+        </div>
+
+        <div class="about__grid">
+          <div class="about__profile-col reveal fade-left">
+            <div class="about-card glass-card glow-border">
+              <div class="about-card__media">
+                <img src="images/about.png" alt="Muhammad Yaseen working on frontend development"
+                  class="about-card__img js-safe-img" loading="lazy" decoding="async">
+                <div class="about-card__fallback" aria-hidden="true">MY</div>
+              </div>
+              <div class="about-card__info">
+                <h3>Muhammad Yaseen</h3>
+                <p class="about-card__role">Frontend Developer</p>
+                <div class="about-card__tags">
+                  <span>HTML5</span>
+                  <span>CSS3</span>
+                  <span>JavaScript</span>
+                  <span>UI Design</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about__details-col reveal fade-right">
+            <div class="about-bio glass-card">
+              <h3>Who I Am</h3>
+              <p>
+                I am a passionate Frontend Developer who builds modern, responsive, and interactive websites using HTML,
+                CSS, and JavaScript. I enjoy creating beautiful user interfaces, smooth animations, and user-friendly
+                web experiences while continuously improving my frontend development skills through real-world projects.
+              </p>
+            </div>
+
+            <div class="about-pillars">
+              <article class="pillar-card glass-card card-lift">
+                <div class="pillar-card__icon">🎓</div>
+                <div>
+                  <h4>Education</h4>
+                  <p>Focused on Computer Science &amp; modern web engineering fundamentals, mastering core web standards
+                    from the ground up.</p>
+                </div>
+              </article>
+
+              <article class="pillar-card glass-card card-lift">
+                <div class="pillar-card__icon">🚀</div>
+                <div>
+                  <h4>Frontend Journey</h4>
+                  <p>Started with semantic HTML and CSS layouts, progressing into CSS Grid, Flexbox, responsive systems,
+                    and interactive Vanilla JS apps.</p>
+                </div>
+              </article>
+
+              <article class="pillar-card glass-card card-lift">
+                <div class="pillar-card__icon">🎯</div>
+                <div>
+                  <h4>Goals</h4>
+                  <p>Build accessible, high-performance digital products with studio-grade motion and clean,
+                    maintainable architecture.</p>
+                </div>
+              </article>
+
+              <article class="pillar-card glass-card card-lift">
+                <div class="pillar-card__icon">✨</div>
+                <div>
+                  <h4>Personal Highlights</h4>
+                  <p>Pixel-conscious UI craft, zero-dependency animation mastery, and continuous growth via real-world
+                    open-source projects.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS SECTION ================= -->
+    <section class="skills section" id="skills">
+      <div class="container">
+        <div class="section-header reveal fade-up">
+          <span class="section-eyebrow">Technical Arsenal</span>
+          <h2 class="section-title">Core <span class="text-gradient">Frontend Skills</span></h2>
+          <p class="section-subtitle">Strong foundations in modern web standards, layout architecture, and version
+            control.</p>
+        </div>
+
+        <div class="skills__grid" id="skillsGrid">
+          <!-- HTML5 -->
+          <article class="skill-card glass-card glow-border tilt-card reveal fade-up" data-skill="95">
+            <div class="skill-card__top">
+              <div class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 3l1.5 16.5L12 21l6.5-1.5L20 3H4z"></path>
+                  <path d="M8 8h8l-.5 4H9l.3 3 2.7.8 2.7-.8.2-2"></path>
+                </svg>
+              </div>
+              <span class="skill-card__percent">95%</span>
+            </div>
+            <h3 class="skill-card__name">HTML5</h3>
+            <p class="skill-card__desc">Semantic markup, accessibility landmarks, SEO structure &amp; forms.</p>
+            <div class="skill-progress" role="progressbar" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"
+              aria-label="HTML5 proficiency">
+              <div class="skill-progress__fill"></div>
+            </div>
+          </article>
+
+          <!-- CSS3 -->
+          <article class="skill-card glass-card glow-border tilt-card reveal fade-up" data-skill="92">
+            <div class="skill-card__top">
+              <div class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 3l1.5 16.5L12 21l6.5-1.5L20 3H4z"></path>
+                  <path d="M8 7h8l-1 5H9l-.5 3 3.5 1 3.5-1 .3-2"></path>
+                </svg>
+              </div>
+              <span class="skill-card__percent">92%</span>
+            </div>
+            <h3 class="skill-card__name">CSS3</h3>
+            <p class="skill-card__desc">Custom properties, glassmorphism, keyframe motion &amp; modern selectors.</p>
+            <div class="skill-progress" role="progressbar" aria-valuenow="92" aria-valuemin="0" aria-valuemax="100"
+              aria-label="CSS3 proficiency">
+              <div class="skill-progress__fill"></div>
+            </div>
+          </article>
+
+          <!-- JavaScript -->
+          <article class="skill-card glass-card glow-border tilt-card reveal fade-up" data-skill="88">
+            <div class="skill-card__top">
+              <div class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                  <path
+                    d="M10 15.5c0 1.2-.8 2-2 2s-2-.7-2-1.7M14 15.2c.4 1.3 1.4 2.3 3 2.3 1.5 0 2.5-.8 2.5-2 0-1.3-.9-1.8-2.3-2.3l-.7-.3c-1.1-.4-1.8-.9-1.8-1.9 0-1.1.9-1.9 2.2-1.9 1.2 0 2 .5 2.4 1.5">
+                  </path>
+                </svg>
+              </div>
+              <span class="skill-card__percent">88%</span>
+            </div>
+            <h3 class="skill-card__name">JavaScript</h3>
+            <p class="skill-card__desc">ES6+, DOM orchestration, IntersectionObserver, Canvas &amp; state logic.</p>
+            <div class="skill-progress" role="progressbar" aria-valuenow="88" aria-valuemin="0" aria-valuemax="100"
+              aria-label="JavaScript proficiency">
+              <div class="skill-progress__fill"></div>
+            </div>
+          </article>
+
+          <!-- Responsive Design -->
+          <article class="skill-card glass-card glow-border tilt-card reveal fade-up" data-skill="94">
+            <div class="skill-card__top">
+              <div class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="4" width="14" height="10" rx="2"></rect>
+                  <rect x="15" y="9" width="7" height="11" rx="1.5"></rect>
+                  <path d="M6 18h6"></path>
+                </svg>
+              </div>
+              <span class="skill-card__percent">94%</span>
+            </div>
+            <h3 class="skill-card__name">Responsive Design</h3>
+            <p class="skill-card__desc">Mobile-first breakpoints, fluid clamp() typography &amp; adaptive layouts.</p>
+            <div class="skill-progress" role="progressbar" aria-valuenow="94" aria-valuemin="0" aria-valuemax="100"
+              aria-label="Responsive Design proficiency">
+              <div class="skill-progress__fill"></div>
+            </div>
+          </article>
+
+          <!-- Flexbox -->
+          <article class="skill-card glass-card glow-border tilt-card reveal fade-up" data-skill="93">
+            <div class="skill-card__top">
+              <div class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="7" height="16" rx="1.5"></rect>
+                  <rect x="14" y="4" width="7" height="7" rx="1.5"></rect>
+                  <rect x="14" y="14" width="7" height="6" rx="1.5"></rect>
+                </svg>
+              </div>
+              <span class="skill-card__percent">93%</span>
+            </div>
+            <h3 class="skill-card__name">Flexbox</h3>
+            <p class="skill-card__desc">Dynamic alignment, fluid wrapping &amp; component-level spacing.</p>
+            <div class="skill-progress" role="progressbar" aria-valuenow="93" aria-valuemin="0" aria-valuemax="100"
+              aria-label="Flexbox proficiency">
+              <div class="skill-progress__fill"></div>
+            </div>
+          </article>
+
+          <!-- CSS Grid -->
+          <article class="skill-card glass-card glow-border tilt-card reveal fade-up" data-skill="90">
+            <div class="skill-card__top">
+              <div class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="3" width="8" height="8" rx="1.5"></rect>
+                  <rect x="13" y="3" width="8" height="8" rx="1.5"></rect>
+                  <rect x="3" y="13" width="8" height="8" rx="1.5"></rect>
+                  <rect x="13" y="13" width="8" height="8" rx="1.5"></rect>
+                </svg>
+              </div>
+              <span class="skill-card__percent">90%</span>
+            </div>
+            <h3 class="skill-card__name">CSS Grid</h3>
+            <p class="skill-card__desc">Two-dimensional editorial grids, auto-fit tracks &amp; bento layouts.</p>
+            <div class="skill-progress" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"
+              aria-label="CSS Grid proficiency">
+              <div class="skill-progress__fill"></div>
+            </div>
+          </article>
+
+          <!-- Git -->
+          <article class="skill-card glass-card glow-border tilt-card reveal fade-up" data-skill="85">
+            <div class="skill-card__top">
+              <div class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="6" cy="6" r="3"></circle>
+                  <circle cx="18" cy="18" r="3"></circle>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <path d="M6 9v6M9 6h5a4 4 0 0 1 4 4v5"></path>
+                </svg>
+              </div>
+              <span class="skill-card__percent">85%</span>
+            </div>
+            <h3 class="skill-card__name">Git</h3>
+            <p class="skill-card__desc">Clean commit history, branching workflows, merging &amp; diff review.</p>
+            <div class="skill-progress" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"
+              aria-label="Git proficiency">
+              <div class="skill-progress__fill"></div>
+            </div>
+          </article>
+
+          <!-- GitHub -->
+          <article class="skill-card glass-card glow-border tilt-card reveal fade-up" data-skill="87">
+            <div class="skill-card__top">
+              <div class="skill-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path
+                    d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22">
+                  </path>
+                </svg>
+              </div>
+              <span class="skill-card__percent">87%</span>
+            </div>
+            <h3 class="skill-card__name">GitHub</h3>
+            <p class="skill-card__desc">Repositories, pull requests, issue tracking &amp; GitHub Pages deploys.</p>
+            <div class="skill-progress" role="progressbar" aria-valuenow="87" aria-valuemin="0" aria-valuemax="100"
+              aria-label="GitHub proficiency">
+              <div class="skill-progress__fill"></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICES SECTION ================= -->
+    <section class="services section" id="services">
+      <div class="container">
+        <div class="section-header reveal fade-up">
+          <span class="section-eyebrow">What I Offer</span>
+          <h2 class="section-title">Specialized <span class="text-gradient">Frontend Services</span></h2>
+          <p class="section-subtitle">Tailored web solutions engineered for speed, visual impact, and usability.</p>
+        </div>
+
+        <div class="services__grid">
+          <article class="service-card glass-card glow-border card-lift reveal fade-up">
+            <div class="service-card__icon" aria-hidden="true">📱</div>
+            <h3>Responsive Website Design</h3>
+            <p>Fluid, mobile-first websites that adapt seamlessly across smartphones, tablets, laptops, and ultra-wide
+              screens.</p>
+          </article>
+
+          <article class="service-card glass-card glow-border card-lift reveal fade-up">
+            <div class="service-card__icon" aria-hidden="true">⚡</div>
+            <h3>Landing Pages</h3>
+            <p>High-converting, visually striking landing pages with crisp typography, smooth scroll reveals, and clear
+              calls to action.</p>
+          </article>
+
+          <article class="service-card glass-card glow-border card-lift reveal fade-up">
+            <div class="service-card__icon" aria-hidden="true">🎨</div>
+            <h3>Portfolio Websites</h3>
+            <p>Bespoke personal brand and creative portfolio experiences that showcase your work with elegance and
+              personality.</p>
+          </article>
+
+          <article class="service-card glass-card glow-border card-lift reveal fade-up">
+            <div class="service-card__icon" aria-hidden="true">💻</div>
+            <h3>Frontend Development</h3>
+            <p>Clean, semantic HTML5, modular CSS3, and interactive Vanilla JavaScript built with performance and
+              maintainability in mind.</p>
+          </article>
+
+          <article class="service-card glass-card glow-border card-lift reveal fade-up">
+            <div class="service-card__icon" aria-hidden="true">🔄</div>
+            <h3>Website Redesign</h3>
+            <p>Transforming outdated websites into modern, fast-loading, accessible interfaces with refreshed visual
+              hierarchy.</p>
+          </article>
+
+          <article class="service-card glass-card glow-border card-lift reveal fade-up">
+            <div class="service-card__icon" aria-hidden="true">✨</div>
+            <h3>UI Development</h3>
+            <p>Interactive components, micro-animations, glassmorphic cards, and intuitive user flows crafted with
+              precision.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LEARNING JOURNEY / TIMELINE ================= -->
+    <section class="journey section" id="journey">
+      <div class="container">
+        <div class="section-header reveal fade-up">
+          <span class="section-eyebrow">Growth &amp; Milestones</span>
+          <h2 class="section-title">My Learning <span class="text-gradient">Journey</span></h2>
+          <p class="section-subtitle">Step-by-step progression from foundational web markup to interactive frontend
+            engineering.</p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline__item reveal fade-left">
+            <div class="timeline__marker">01</div>
+            <div class="timeline__card glass-card glow-border">
+              <span class="timeline__tag">Foundation</span>
+              <h3>HTML</h3>
+              <p>Mastered semantic HTML5 elements, document structure, accessible forms, and SEO-friendly markup.</p>
+            </div>
+          </div>
+
+          <div class="timeline__item reveal fade-right">
+            <div class="timeline__marker">02</div>
+            <div class="timeline__card glass-card glow-border">
+              <span class="timeline__tag">Styling &amp; Motion</span>
+              <h3>CSS</h3>
+              <p>Explored CSS3 variables, gradients, glassmorphism, transitions, keyframe animations, and modern
+                typography.</p>
+            </div>
+          </div>
+
+          <div class="timeline__item reveal fade-left">
+            <div class="timeline__marker">03</div>
+            <div class="timeline__card glass-card glow-border">
+              <span class="timeline__tag">Interactivity</span>
+              <h3>JavaScript</h3>
+              <p>Built dynamic DOM interactions, event-driven UI, form validation, sliders, and Canvas particle effects.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline__item reveal fade-right">
+            <div class="timeline__marker">04</div>
+            <div class="timeline__card glass-card glow-border">
+              <span class="timeline__tag">Version Control</span>
+              <h3>Git</h3>
+              <p>Adopted structured branching, staging, meaningful commits, and safe code iteration workflows.</p>
+            </div>
+          </div>
+
+          <div class="timeline__item reveal fade-left">
+            <div class="timeline__marker">05</div>
+            <div class="timeline__card glass-card glow-border">
+              <span class="timeline__tag">Collaboration</span>
+              <h3>GitHub</h3>
+              <p>Published repositories, managed pull requests, and deployed static web projects via GitHub Pages.</p>
+            </div>
+          </div>
+
+          <div class="timeline__item reveal fade-right">
+            <div class="timeline__marker">06</div>
+            <div class="timeline__card glass-card glow-border">
+              <span class="timeline__tag">Adaptability</span>
+              <h3>Responsive Design</h3>
+              <p>Engineered fluid layouts using Flexbox, CSS Grid, clamp() scaling, and mobile-first media queries.</p>
+            </div>
+          </div>
+
+          <div class="timeline__item reveal fade-left">
+            <div class="timeline__marker">07</div>
+            <div class="timeline__card glass-card glow-border">
+              <span class="timeline__tag">Practice</span>
+              <h3>Frontend Projects</h3>
+              <p>Applied core frontend concepts through hands-on SMIT coursework, layout exercises, and responsive practice builds.</p>
+            </div>
+          </div>
+
+          <div class="timeline__item reveal fade-right">
+            <div class="timeline__marker">08</div>
+            <div class="timeline__card glass-card glow-border">
+              <span class="timeline__tag">Next Horizon</span>
+              <h3>Future Goals</h3>
+              <p>Deepening performance optimization, web accessibility standards, and full-scale frontend architecture.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STATISTICS COUNTER SECTION ================= -->
+    <section class="stats section" id="stats" aria-label="Key Statistics">
+      <div class="container">
+        <div class="stats__grid">
+          <div class="stat-card glass-card glow-border reveal zoom-in">
+            <div class="stat-card__value">
+              <span class="counter" data-target="6">0</span><span>+</span>
+            </div>
+            <p class="stat-card__label">Practice Builds</p>
+          </div>
+
+          <div class="stat-card glass-card glow-border reveal zoom-in">
+            <div class="stat-card__value">
+              <span class="counter" data-target="1200">0</span><span>+</span>
+            </div>
+            <p class="stat-card__label">Learning Hours</p>
+          </div>
+
+          <!-- <div class="stat-card glass-card glow-border reveal zoom-in">
+            <div class="stat-card__value">
+              <span class="counter" data-target="8">0</span><span>+</span>
+            </div>
+            <p class="stat-card__label">Certificates</p>
+          </div> -->
+
+          <div class="stat-card glass-card glow-border reveal zoom-in">
+            <div class="stat-card__value">
+              <span class="counter" data-target="8">0</span><span>+</span>
+            </div>
+            <p class="stat-card__label">Technologies Learned</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT SECTION ================= -->
+    <section class="contact section" id="contact">
+      <div class="container">
+        <div class="section-header reveal fade-up">
+          <span class="section-eyebrow">Get In Touch</span>
+          <h2 class="section-title">Let's Build Something <span class="text-gradient">Remarkable</span></h2>
+          <p class="section-subtitle">Have a project in mind or want to collaborate? Send a message anytime.</p>
+        </div>
+
+        <div class="contact__grid">
+          <div class="contact__cards reveal fade-left">
+            <a href="mailto:yaseen@example.com" class="contact-card glass-card glow-border card-lift">
+              <div class="contact-card__icon" aria-hidden="true">✉️</div>
+              <div>
+                <h3>Email</h3>
+                <p>myaseen.dev00@gmail.com</p>
+              </div>
+            </a>
+
+            <div class="contact-card glass-card glow-border card-lift">
+              <div class="contact-card__icon" aria-hidden="true">📍</div>
+              <div>
+                <h3>Location</h3>
+                <p>Peshawar Pakistan</p>
+              </div>
+            </div>
+
+            <a href="https://github.com/Codewithyaseen" target="_blank" rel="noopener noreferrer"
+              class="contact-card glass-card glow-border card-lift">
+              <div class="contact-card__icon" aria-hidden="true">💻</div>
+              <div>
+                <h3>GitHub</h3>
+                <p>Explore my repositories</p>
+              </div>
+            </a>
+
+            <a href="https://www.linkedin.com/in/code-with-yaseen" target="_blank" rel="noopener noreferrer"
+              class="contact-card glass-card glow-border card-lift">
+              <div class="contact-card__icon" aria-hidden="true">🔗</div>
+              <div>
+                <h3>LinkedIn</h3>
+                <p>Connect professionally</p>
+              </div>
+            </a>
+          </div>
+
+          <form class="contact-form glass-card glow-border reveal fade-right" id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="contactName">Name</label>
+                <input type="text" id="contactName" name="name" placeholder="Your full name" required
+                  autocomplete="name">
+                <small class="form-error" id="nameError" aria-live="polite"></small>
+              </div>
+
+              <div class="form-group">
+                <label for="contactEmail">Email</label>
+                <input type="email" id="contactEmail" name="email" placeholder="you@example.com" required
+                  autocomplete="email">
+                <small class="form-error" id="emailError" aria-live="polite"></small>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="contactSubject">Subject</label>
+              <input type="text" id="contactSubject" name="subject" placeholder="Project inquiry or collaboration"
+                required>
+              <small class="form-error" id="subjectError" aria-live="polite"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" name="message" rows="5"
+                placeholder="Tell me about your project, timeline, and goals..." required></textarea>
+              <small class="form-error" id="messageError" aria-live="polite"></small>
+            </div>
+
+            <button type="submit" class="btn btn--primary magnetic-btn ripple-btn form-submit">
+              <span>Send Message</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+            </button>
+
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#hero" class="brand-logo">
+          <span class="brand-logo__mark">MY</span>
+          <span class="brand-logo__text">Yaseen<span class="accent-dot">.</span></span>
+        </a>
+        <p>Crafting Beautiful &amp; Interactive Web Experiences with HTML5, CSS3 &amp; Vanilla JavaScript.</p>
+      </div>
+
+      <nav class="footer__nav" aria-label="Footer Navigation">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#services">Services</a>
+        <a href="#journey">Journey</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="footer__socials">
+        <a href="https://github.com/Codewithyaseen" target="_blank" rel="noopener noreferrer" class="social-pill"
+          aria-label="GitHub">GH</a>
+        <a href="https://www.linkedin.com/in/code-with-yaseen" target="_blank" rel="noopener noreferrer" class="social-pill"
+          aria-label="LinkedIn">IN</a>
+        <a href="https://web.facebook.com/profile.php?id=61562634665159" target="_blank" rel="noopener noreferrer" class="social-pill"
+          aria-label="Facebook">FB</a>
+        <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=myaseen.dev00@gmail.com" target="_blank" rel="noopener noreferrer" class="social-pill" aria-label="Email">@</a>
+      </div>
+    </div>
+
+    <div class="container footer__bottom">
+      <p>&copy; <span id="currentYear">2026</span> Muhammad Yaseen. All rights reserved.</p>
+      <a href="#hero" class="back-to-top" id="backToTop" aria-label="Back to top">
+        <span>Back to Top</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Floating Scroll To Top Button -->
+  <button type="button" class="scroll-top-fab" id="scrollTopFab" aria-label="Scroll to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- Vanilla JavaScript -->
+  <script src="js/script.js" defer></script>
+</body>
+
+</html>
